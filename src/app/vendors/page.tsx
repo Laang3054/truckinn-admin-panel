@@ -3,7 +3,11 @@
 import { useState } from "react";
 
 // ✅ API base (env se ya default localhost:4000)
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://192.168.8.100:4000";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
+if (!API_BASE) {
+
+  throw new Error("NEXT_PUBLIC_API_BASE is not set");
+}
 
 export default function VendorsPage() {
   const [vendorName, setVendorName] = useState("");

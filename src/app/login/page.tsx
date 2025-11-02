@@ -11,8 +11,11 @@ import LockIcon from "@mui/icons-material/Lock";
 import { setToken, attachAuthHeader } from "@/lib/auth";
 import axios from "axios";
 
-const API_BASE = "http://192.168.8.100:4000"; // same as main UI
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
+if (!API_BASE) {
 
+  throw new Error("NEXT_PUBLIC_API_BASE is not set");
+}
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -30,7 +33,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       // Adjust endpoint if your backend differs (e.g., /api/admin/login)
-      const res = await fetch(`${API_BASE}/api/auth/login`, {
+      const res = await fetch(`${API_BASE}/api/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
