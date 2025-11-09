@@ -42,7 +42,11 @@ import Alert from "@mui/material/Alert";
 import InputAdornment from "@mui/material/InputAdornment";
 
 const drawerWidth = 240;
-const API_BASE = "http://192.168.8.100:4000";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE;
+if (!API_BASE) {
+
+  throw new Error("NEXT_PUBLIC_API_BASE is not set");
+}
 
 // Frontend list for category dropdown + display order (includes Uncategorized for table)
 const VEHICLE_CATEGORIES = [
